@@ -24,10 +24,18 @@ jobs:
           pip install -r requirements.txt pyinstaller
 
       - name: Build executable
-        run: pyinstaller --noconfirm --clean --windowed --name RAW-Converter --collect-all rawpy --collect-all PySide6 app.py
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name RAW-Converter
+          --collect-all rawpy
+          --exclude-module PySide6.QtWebEngineCore
+          --exclude-module PySide6.QtWebEngineWidgets
+          --exclude-module PySide6.QtQml
+          --exclude-module PySide6.QtQuick
+          app.py
 
       - name: Package
-        run: Compress-Archive -Path dist/RAW-Converter -DestinationPath RAW-Converter-Windows.zip
+        run: Compress-Archive -Path dist/RAW-Converter.exe -DestinationPath RAW-Converter-Windows.zip
 
       - uses: actions/upload-artifact@v4
         with:
